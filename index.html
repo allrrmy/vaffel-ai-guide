@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VAFFEL · Памятка по работе с ИИ для команды</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Брендбук VAFFEL: Pantone 137 #FF9400, Pantone 427 #D4D4DC, Pantone 433 #303030 · Manrope */
+:root{
+  --bg:#F2F2F5; --surface:#FFFFFF; --surface-2:#F7F7FA; --cool:#D4D4DC; --line:#E4E4EA;
+  --text:#303030; --muted:#6B6B72; --soft:#98979E;
+  --accent:#FF9400; --accent-ink:#C96A00; --accent-soft:#FFEBD0;
+  --ok:#2E9B62; --ok-soft:#E1F3E8; --warn:#D48A00; --warn-soft:#FFF1D6; --bad:#D9443A; --bad-soft:#FBE3E0;
+  --shadow:0 1px 2px rgba(48,48,48,.05),0 14px 34px -22px rgba(48,48,48,.22);
+}
+:root[data-theme="dark"]{
+  --bg:#18181B; --surface:#222226; --surface-2:#2A2A2F; --cool:#3A3A42; --line:#34343B;
+  --text:#F1F1F3; --muted:#A5A5AE; --soft:#7C7C86; --accent:#FF9F1A; --accent-ink:#FFB54D; --accent-soft:#3D2A10;
+  --ok:#4CC387; --ok-soft:#173226; --warn:#F2B13A; --warn-soft:#3A2E12; --bad:#F06E62; --bad-soft:#3E1D1A;
+  --shadow:none;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 Manrope,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+
+.layout{display:grid;grid-template-columns:256px 1fr;min-height:100vh}
+aside{position:sticky;top:0;height:100vh;padding:24px 16px;background:var(--text);color:#fff;display:flex;flex-direction:column;gap:4px}
+:root[data-theme="dark"] aside{background:#111113;border-right:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:11px;padding:0 10px 22px;border-bottom:1px solid rgba(255,255,255,.1);margin-bottom:12px}
+.brand .mark{width:40px;height:40px;border-radius:12px;background:var(--accent);display:grid;place-items:center;color:#fff;font-weight:800;font-size:19px;flex:none}
+.brand b{display:block;font-size:15px;font-weight:800;letter-spacing:.03em}
+.brand small{display:block;font-size:11.5px;color:#B5B5BE}
+
+nav{display:flex;flex-direction:column;gap:3px;flex:1;overflow-y:auto}
+nav a{display:flex;align-items:center;gap:9px;padding:9px 12px;border-radius:10px;color:#D4D4DC;font-weight:600;font-size:13px;transition:background .15s,color .15s}
+nav a:hover{background:rgba(255,255,255,.08);color:#fff}
+nav a .n{width:20px;height:20px;border-radius:6px;background:rgba(255,255,255,.1);display:grid;place-items:center;font-size:11px;font-weight:800;color:#FFB54D;flex:none}
+
+.side-foot{margin-top:auto;padding-top:14px;border-top:1px solid rgba(255,255,255,.1);display:flex;flex-direction:column;gap:8px;font-size:11.5px;color:#A5A5AE}
+.theme-btn{width:100%;padding:8px 10px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07);color:#fff;cursor:pointer;font-size:12.5px;font-weight:600}
+.theme-btn:hover{background:rgba(255,255,255,.14)}
+
+main{min-width:0;padding:28px 34px 72px;max-width:1060px}
+
+.hero{background:var(--text);color:#fff;border-radius:22px;padding:28px 30px;margin-bottom:24px;position:relative;overflow:hidden}
+:root[data-theme="dark"] .hero{background:#111113;border:1px solid var(--line)}
+.hero .tag{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:99px;background:rgba(255,148,0,.2);color:#FFB54D;font-size:12px;font-weight:700;margin-bottom:12px}
+.hero h1{margin:0;font-size:27px;line-height:1.2;font-weight:800;letter-spacing:-.02em}
+.hero p{margin:10px 0 0;color:#CFCFD7;font-size:14.5px;max-width:720px}
+.hero .strip{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.hero .chip{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);padding:6px 12px;border-radius:10px;font-size:12.5px;color:#ECECF1}
+.hero .chip b{color:#FFB54D}
+
+section{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px 26px;margin-bottom:18px;box-shadow:var(--shadow);scroll-margin-top:20px}
+.sec-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.sec-num{width:32px;height:32px;border-radius:10px;background:var(--accent-soft);color:var(--accent-ink);display:grid;place-items:center;font-weight:800;font-size:14px;flex:none}
+section h2{margin:0;font-size:18.5px;font-weight:800;letter-spacing:-.01em}
+.lead{margin:0 0 14px;color:var(--muted);font-size:14px}
+
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.box{background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:15px 16px}
+.box h3{margin:0 0 6px;font-size:14.5px;font-weight:800;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.box p{margin:0;font-size:13.5px;color:var(--muted)}
+.box ul{margin:8px 0 0;padding-left:18px;font-size:13.5px}
+.box li{margin-bottom:4px}
+
+.pill{display:inline-flex;align-items:center;padding:2px 9px;border-radius:99px;font-size:11.5px;font-weight:700;white-space:nowrap}
+.pill.ok{background:var(--ok-soft);color:var(--ok)}
+.pill.warn{background:var(--warn-soft);color:var(--warn)}
+.pill.bad{background:var(--bad-soft);color:var(--bad)}
+.pill.acc{background:var(--accent-soft);color:var(--accent-ink)}
+
+.callout{border-left:4px solid var(--accent);background:var(--accent-soft);color:var(--text);border-radius:0 12px 12px 0;padding:12px 16px;margin-top:14px;font-size:13.5px}
+.callout.bad{border-color:var(--bad);background:var(--bad-soft)}
+.callout.ok{border-color:var(--ok);background:var(--ok-soft)}
+.callout b{font-weight:800}
+
+.steps{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.step{display:flex;gap:12px;align-items:flex-start;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:13px 15px}
+.step .dot{width:26px;height:26px;border-radius:8px;background:var(--text);color:#fff;display:grid;place-items:center;font-weight:800;font-size:12.5px;flex:none;margin-top:1px}
+:root[data-theme="dark"] .step .dot{background:var(--accent);color:#111}
+.step b{display:block;font-size:14px;margin-bottom:2px}
+.step span{font-size:13.5px;color:var(--muted)}
+
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:10px}
+.vs .col{border-radius:14px;padding:15px 16px;border:1px solid var(--line)}
+.vs .col.no{background:var(--bad-soft);border-color:rgba(217,68,58,.25)}
+.vs .col.yes{background:var(--ok-soft);border-color:rgba(46,155,98,.25)}
+.vs h4{margin:0 0 8px;font-size:13.5px;font-weight:800}
+.vs ul{margin:0;padding-left:18px;font-size:13.5px}
+.vs li{margin-bottom:5px}
+
+.checklist{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.chk{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);cursor:pointer;transition:border-color .15s}
+.chk:hover{border-color:var(--accent)}
+.chk input{width:18px;height:18px;accent-color:var(--accent);margin-top:2px;flex:none;cursor:pointer}
+.chk.done{opacity:.65}
+.chk.done b{text-decoration:line-through}
+.chk b{display:block;font-size:14px}
+.chk small{display:block;color:var(--muted);font-size:13px}
+
+code{background:var(--surface-2);border:1px solid var(--line);padding:1px 6px;border-radius:6px;font-size:12.5px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+
+footer{text-align:center;color:var(--soft);font-size:12.5px;margin-top:24px}
+
+@media (max-width:900px){
+  .layout{grid-template-columns:1fr}
+  aside{position:static;height:auto}
+  main{padding:18px 16px 56px}
+  .grid-2,.grid-3,.vs{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside>
+    <div class="brand">
+      <div class="mark">V</div>
+      <div>
+        <b>VAFFEL</b>
+        <small>Памятка по работе с ИИ</small>
+      </div>
+    </div>
+    <nav>
+      <a href="#s1"><span class="n">1</span>Чат vs Коворк</a>
+      <a href="#s2"><span class="n">2</span>Выбор инструмента</a>
+      <a href="#s3"><span class="n">3</span>Правила руководителя</a>
+      <a href="#s4"><span class="n">4</span>Папки и экономия лимитов</a>
+      <a href="#s5"><span class="n">5</span>Распаковка и обучение</a>
+      <a href="#s6"><span class="n">6</span>Коннекторы и iiko</a>
+      <a href="#s7"><span class="n">7</span>Скиллы для команды</a>
+      <a href="#s8"><span class="n">8</span>Форматы .md и .html</a>
+      <a href="#s9"><span class="n">9</span>Безопасность данных</a>
+      <a href="#s10"><span class="n">10</span>Чек-лист старта</a>
+    </nav>
+    <div class="side-foot">
+      <div>Внутренний стандарт УК VAFFEL</div>
+      <button class="theme-btn" id="theme-btn">Тёмная / светлая тема</button>
+    </div>
+  </aside>
+
+  <main>
+    <header class="hero">
+      <div class="tag">VAFFEL · AI-практика без воды</div>
+      <h1>Как приручить ИИ для ежедневной работы</h1>
+      <p>Короткий практический стандарт для команды: как настроить агентную среду, экономить лимиты компании, не терять контекст и получать точный результат с первого раза.</p>
+      <div class="strip">
+        <div class="chip"><b>Принцип:</b> Вы — дирижёр, ИИ — исполнитель</div>
+        <div class="chip"><b>Бюджет:</b> Экономим лимиты = экономим деньги</div>
+        <div class="chip"><b>Ритм:</b> 1 раз в неделю — живой разбор экранов</div>
+      </div>
+    </header>
+
+    <!-- 1 -->
+    <section id="s1">
+      <div class="sec-head"><div class="sec-num">1</div><h2>Две части любого ИИ: Чат vs Коворк</h2></div>
+      <p class="lead">Не путайте браузерного собеседника с рабочим инструментом — разница в том, может ли ИИ делать работу руками.</p>
+      <div class="grid-2">
+        <div class="box">
+          <h3>Чат в браузере <span class="pill warn">Только поговорить</span></h3>
+          <p>Обычные ChatGPT, Claude и Gemini на сайте. Подходят для быстрых советов, текстов, подсчётов и личных вопросов, но не видят ваши файлы и не работают в проектах.</p>
+        </div>
+        <div class="box">
+          <h3>Коворк (десктоп-приложение) <span class="pill ok">Рабочая среда</span></h3>
+          <p><b>Antigravity</b>, <b>Codex</b>, <b>Claude Code</b>. Видят локальные папки на компьютере, подключаются к Google Диску/Таблица/Figma, собирают отчёты, дашборды и презентации.</p>
+        </div>
+      </div>
+      <div class="callout"><b>Правило №1:</b> для работы всегда устанавливайте <b>десктопное приложение</b> (агентную среду), а не сидите в браузерном чате.</div>
+    </section>
+
+    <!-- 2 -->
+    <section id="s2">
+      <div class="sec-head"><div class="sec-num">2</div><h2>Какой инструмент выбрать</h2></div>
+      <div class="grid-2">
+        <div class="box">
+          <h3>Gemini / Antigravity <span class="pill ok">Рекомендуем</span></h3>
+          <p>Удобнее всего, если работаете в экосистеме Google. Отлично собирает презентации, дашборды и визуалы (встроенная генерация картинок). Внутри Antigravity доступны сильные модели и Gemini, и Claude.</p>
+        </div>
+        <div class="box">
+          <h3>ChatGPT / Codex <span class="pill acc">Тексты и фото</span></h3>
+          <p>Силён в копирайтинге, текстах и генерации изображений. Важный нюанс: без чётких правил ведёт себя как «троечник» — надеется, что вы не заметите халтуру. Требует настройки и проверки.</p>
+        </div>
+        <div class="box">
+          <h3>Claude / Claude Code <span class="pill bad">Сложно в РФ</span></h3>
+          <p>Очень силён в аналитике и тексте, но в РФ жёстко блокируется (сложная настройка и риск бана), слаб с картинками и имеет строгие фильтры на чувствительные запросы.</p>
+        </div>
+        <div class="box">
+          <h3>DeepSeek <span class="pill warn">Запасной вариант</span></h3>
+          <p>Доступный аналог GPT для текстовых и аналитических задач. Можно держать как резервный инструмент.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 -->
+    <section id="s3">
+      <div class="sec-head"><div class="sec-num">3</div><h2>Психология работы: правило руководителя</h2></div>
+      <div class="steps">
+        <div class="step"><div class="dot">1</div><div><b>ИИ — не оракул, а база вероятностей</b><span>Никогда не верьте ответам и цифрам на 100%. Всегда перепроверяйте расчёты, формулы и факты перед отправкой коллегам или партнёрам.</span></div></div>
+        <div class="step"><div class="dot">2</div><div><b>ИИ — зеркало ваших навыков постановки задач</b><span>Если агент выдаёт сильный результат — вы хорошо объяснили контекст. Если выдаёт мусор — ему не хватает правил, примеров или границ.</span></div></div>
+        <div class="step"><div class="dot">3</div><div><b>Никакого мата и агрессии</b><span>Не ругайтесь на ИИ и не загружайте расшифровки с матом — аккаунт могут заблокировать. Относитесь к нему как к сотруднику-зумеру: накричите — «уволится».</span></div></div>
+        <div class="step"><div class="dot">4</div><div><b>Ваша роль — дирижёр</b><span>Вы не делаете рутину руками: вы ставите задачу агенту, принимаете работу, даёте правки и собираете итог.</span></div></div>
+      </div>
+    </section>
+
+    <!-- 4 -->
+    <section id="s4">
+      <div class="sec-head"><div class="sec-num">4</div><h2>Порядок в папках и жёсткая экономия лимитов</h2></div>
+      <p class="lead">Лимиты в ИИ — это прямые деньги компании. Четыре привычки экономят до 70% расхода без потери качества.</p>
+      <div class="grid-2">
+        <div class="box">
+          <h3>Один проект = одна папка</h3>
+          <p>Создавайте на компьютере отдельные папки под направления (например: <code>Маркетинг</code>, <code>Франшиза</code>, <code>Операционка</code>). Все файлы и артефакты лежат внутри — так ИИ не путается.</p>
+        </div>
+        <div class="box">
+          <h3>1 новая задача = 1 новый чат</h3>
+          <p>Не ведите один бесконечный чат месяц — длинная история пересылается заново на каждом сообщении и сжигает лимит в 5 раз быстрее. В длинных ветках используйте команду <code>/compact</code>.</p>
+        </div>
+        <div class="box">
+          <h3>Модель по сложности задачи</h3>
+          <p>В нижней панели выбирайте лёгкую модель (Flash / Medium) для рутины (тексты, отзывы, ТЗ, письма), а мощную — только для сложных расчётов, сверок и дашбордов.</p>
+        </div>
+        <div class="box">
+          <h3>Точечное чтение файлов</h3>
+          <p>Не просите ИИ «прочитать весь Google Диск». Храните один компактный файл-карту (<code>DRIVE_INDEX.md</code>) со ссылками и ID таблиц, чтобы агент открывал только нужный файл.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 -->
+    <section id="s5">
+      <div class="sec-head"><div class="sec-num">5</div><h2>Подготовка и обучение (80% успеха)</h2></div>
+      <p class="lead">Потратьте один день на качественную настройку — дальше ИИ будет понимать вас с полуслова в каждом новом чате.</p>
+      <div class="steps">
+        <div class="step"><div class="dot">1</div><div><b>Распаковка голосом (кнопка микрофона)</b><span>Не печатайте руками — включите диктовку и подробно расскажите: кто вы, ваша роль в VAFFEL, какие у нас точки, отделы, люди, что вы делаете утром/вечером и в каком стиле вам отвечать. Сохраните итог в постоянный файл правил проекта (<code>AGENTS.md</code>).</span></div></div>
+        <div class="step"><div class="dot">2</div><div><b>Теория — в выжимку, а не просто «в чат»</b><span>Если просто сказать в чате «прочитай 20 книг», в следующем новом чате ИИ это забудет. Правильно: попросите подобрать 10–20 сильных источников по вашей роли (маркетинг, финансы, менеджмент), сделать <b>короткую выжимку принципов на 1–2 страницы</b> и сохранить её в <code>AGENTS.md</code> или отдельный скилл.</span></div></div>
+        <div class="step"><div class="dot">3</div><div><b>Библиотека контекста и референсов</b><span>Дайте ИИ ссылки на сайт, соцсети, список 5–10 локальных конкурентов и примеры материалов, которые вам нравятся (посты, презентации, таблицы).</span></div></div>
+      </div>
+    </section>
+
+    <!-- 6 -->
+    <section id="s6">
+      <div class="sec-head"><div class="sec-num">6</div><h2>Коннекторы (плагины) и работа с iiko / 1С</h2></div>
+      <div class="vs">
+        <div class="col no">
+          <h4>Без коннектора (дорого и медленно)</h4>
+          <ul>
+            <li>ИИ открывает браузер, делает скриншот, думает куда кликнуть, снова скриншот.</li>
+            <li>Сжигает максимум лимитов и часто ошибается.</li>
+            <li>Подключать 15 ненужных плагинов «на всякий случай» тоже вредно — они раздувают контекст на каждом сообщении.</li>
+          </ul>
+        </div>
+        <div class="col yes">
+          <h4>С коннектором (быстро и экономно)</h4>
+          <ul>
+            <li>ИИ общается с сервисом напрямую «на машинном языке» (API) — почти без расхода лимитов.</li>
+            <li>Подключайте <b>только 2–4 реально нужных коннектора</b>: например, <code>Google Drive</code>, <code>Google Sheets</code>, <code>Figma</code>.</li>
+            <li><b>Для iiko и 1С (без коннектора):</b> человек за 30 секунд сам выгружает Excel/CSV в папку проекта, а ИИ за 10 секунд проверяет цифры, сводит отчёт и собирает презентацию.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7 -->
+    <section id="s7">
+      <div class="sec-head"><div class="sec-num">7</div><h2>Скиллы (Skills): клонируем удачный процесс на всю команду</h2></div>
+      <p class="lead">Скилл — это сохранённый пошаговый рецепт работы, который можно передать коллеге одним файлом.</p>
+      <div class="steps">
+        <div class="step"><div class="dot">1</div><div><b>Отладьте задачу один раз</b><span>Пройдите с ИИ повторяющийся процесс целиком (например: сборка ежемесячного отчёта или пакета акций для 34 партнёров).</span></div></div>
+        <div class="step"><div class="dot">2</div><div><b>Оптимизируйте под лимиты</b><span>Спросите: <i>«Посмотри на этот процесс другими глазами — как сделать его быстрее и дешевле по лимитам?»</i></span></div></div>
+        <div class="step"><div class="dot">3</div><div><b>Заверните в скилл и отдайте коллеге</b><span>Скажите: <i>«Заверни этот процесс в скилл и сохрани файлом»</i>. Коллега кладёт этот файл в свою папку — и её ИИ выполняет задачу один в один, без повторного обучения.</span></div></div>
+      </div>
+      <div class="callout ok"><b>Полезный лайфхак:</b> используйте скилл <b>Humanizer</b> — он переписывает сухой «роботизированный» текст живым человеческим языком.</div>
+    </section>
+
+    <!-- 8 -->
+    <section id="s8">
+      <div class="sec-head"><div class="sec-num">8</div><h2>Артефакты и родные форматы ИИ</h2></div>
+      <p class="lead"><b>Артефакт</b> — любой готовый результат работы агента (документ, отчёт, таблица, презентация). Word и PDF — тяжёлые форматы для ИИ; лучше работать в его родных форматах:</p>
+      <div class="grid-2">
+        <div class="box">
+          <h3>Markdown (<code>.md</code>) <span class="pill acc">Для правил и скиллов</span></h3>
+          <p>Лёгкий текстовый формат для инструкций, правил проекта, скиллов и передачи контекста между разными агентами.</p>
+        </div>
+        <div class="box">
+          <h3>HTML (<code>.html</code>) <span class="pill ok">Для презентаций и дашбордов</span></h3>
+          <p>Идеален для интерактивных дашбордов, дайджестов, презентаций и личных задачников. Открывается двойным кликом в браузере и легко выкладывается на сервер как сайт.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9 -->
+    <section id="s9">
+      <div class="sec-head"><div class="sec-num">9</div><h2>Безопасность данных (обязательно в VAFFEL)</h2></div>
+      <div class="callout bad">
+        <b>3 красные линии:</b><br>
+        1. <b>Раздельные аккаунты:</b> у каждого отдела свой рабочий Google-аккаунт с доступом <b>только к своим папкам</b> (никакого доступа к мастер-аккаунту, ОПиУ, долгам и зарплатам).<br>
+        2. <b>Никаких секретов в чате:</b> не вставляйте пароли, токены, API-ключи и персональные данные гостей в промпты и журналы.<br>
+        3. <b>Бэкап перед правками:</b> перед тем как просить ИИ массово менять формулы в рабочей таблице, всегда делайте копию исходника.
+      </div>
+    </section>
+
+    <!-- 10 -->
+    <section id="s10">
+      <div class="sec-head"><div class="sec-num">10</div><h2>Чек-лист быстрого старта (отмечайте галочками)</h2></div>
+      <p class="lead">Прогресс сохраняется прямо в вашем браузере.</p>
+      <div class="checklist" id="checklist">
+        <label class="chk" data-id="c1"><input type="checkbox"><div><b>1. Установить десктопное приложение (Antigravity или Codex)</b><small>Войти под отдельным рабочим аккаунтом своего отдела.</small></div></label>
+        <label class="chk" data-id="c2"><input type="checkbox"><div><b>2. Создать папку проекта на компьютере</b><small>Разделить направления по папкам, чтобы не смешивать контекст.</small></div></label>
+        <label class="chk" data-id="c3"><input type="checkbox"><div><b>3. Подключить 2–4 нужных коннектора</b><small>Google Drive, Google Sheets, Figma (только то, чем реально пользуетесь).</small></div></label>
+        <label class="chk" data-id="c4"><input type="checkbox"><div><b>4. Провести голосовую распаковку и зафиксировать AGENTS.md</b><small>Надиктовать роль, задачи, правила экономии лимитов и карту нужных файлов.</small></div></label>
+        <label class="chk" data-id="c5"><input type="checkbox"><div><b>5. Выходить на еженедельный ИИ-разбор команды</b><small>Раз в неделю смотрим экран одного участника, разбираем живую задачу и забираем готовые скиллы себе.</small></div></label>
+      </div>
+    </section>
+
+    <footer>VAFFEL · Внутренняя памятка по работе с ИИ · 2026</footer>
+  </main>
+</div>
+
+<script>
+// Переключатель темы
+document.getElementById('theme-btn').onclick = () => {
+  const r = document.documentElement;
+  r.dataset.theme = r.dataset.theme === 'dark' ? 'light' : 'dark';
+};
+
+// Сохранение чек-листа в localStorage
+const KEY = 'vaffel_ai_guide_chk_v1';
+const saved = JSON.parse(localStorage.getItem(KEY) || '{}');
+document.querySelectorAll('#checklist .chk').forEach(el => {
+  const id = el.dataset.id;
+  const cb = el.querySelector('input');
+  if (saved[id]) { cb.checked = true; el.classList.add('done'); }
+  cb.onchange = () => {
+    saved[id] = cb.checked;
+    el.classList.toggle('done', cb.checked);
+    localStorage.setItem(KEY, JSON.stringify(saved));
+  };
+});
+</script>
+</body>
+</html>
