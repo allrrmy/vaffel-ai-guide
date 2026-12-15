@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VAFFEL · Памятка по работе с ИИ для команды</title>
+<title>VAFFEL · Методичка по работе с ИИ для команды</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -27,36 +27,37 @@ body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 Manrope,syste
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit}
 
-.layout{display:grid;grid-template-columns:256px 1fr;min-height:100vh}
-aside{position:sticky;top:0;height:100vh;padding:24px 16px;background:var(--text);color:#fff;display:flex;flex-direction:column;gap:4px}
+.layout{display:grid;grid-template-columns:264px 1fr;min-height:100vh}
+aside{position:sticky;top:0;height:100vh;padding:22px 14px;background:var(--text);color:#fff;display:flex;flex-direction:column;gap:4px}
 :root[data-theme="dark"] aside{background:#111113;border-right:1px solid var(--line)}
-.brand{display:flex;align-items:center;gap:11px;padding:0 10px 22px;border-bottom:1px solid rgba(255,255,255,.1);margin-bottom:12px}
-.brand .mark{width:40px;height:40px;border-radius:12px;background:var(--accent);display:grid;place-items:center;color:#fff;font-weight:800;font-size:19px;flex:none}
+.brand{display:flex;align-items:center;gap:11px;padding:0 10px 18px;border-bottom:1px solid rgba(255,255,255,.1);margin-bottom:10px}
+.brand .mark{width:38px;height:38px;border-radius:12px;background:var(--accent);display:grid;place-items:center;color:#fff;font-weight:800;font-size:19px;flex:none}
 .brand b{display:block;font-size:15px;font-weight:800;letter-spacing:.03em}
 .brand small{display:block;font-size:11.5px;color:#B5B5BE}
 
-nav{display:flex;flex-direction:column;gap:3px;flex:1;overflow-y:auto}
-nav a{display:flex;align-items:center;gap:9px;padding:9px 12px;border-radius:10px;color:#D4D4DC;font-weight:600;font-size:13px;transition:background .15s,color .15s}
+nav{display:flex;flex-direction:column;gap:2px;flex:1;overflow-y:auto}
+nav a{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;color:#D4D4DC;font-weight:600;font-size:12.5px;transition:background .15s,color .15s}
 nav a:hover{background:rgba(255,255,255,.08);color:#fff}
-nav a .n{width:20px;height:20px;border-radius:6px;background:rgba(255,255,255,.1);display:grid;place-items:center;font-size:11px;font-weight:800;color:#FFB54D;flex:none}
+nav a .n{width:20px;height:20px;border-radius:6px;background:rgba(255,255,255,.1);display:grid;place-items:center;font-size:10.5px;font-weight:800;color:#FFB54D;flex:none}
+nav a .new{margin-left:auto;font-size:9.5px;padding:1px 6px;border-radius:99px;background:var(--accent);color:#fff;font-weight:800}
 
-.side-foot{margin-top:auto;padding-top:14px;border-top:1px solid rgba(255,255,255,.1);display:flex;flex-direction:column;gap:8px;font-size:11.5px;color:#A5A5AE}
+.side-foot{margin-top:auto;padding-top:12px;border-top:1px solid rgba(255,255,255,.1);display:flex;flex-direction:column;gap:8px;font-size:11.5px;color:#A5A5AE}
 .theme-btn{width:100%;padding:8px 10px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07);color:#fff;cursor:pointer;font-size:12.5px;font-weight:600}
 .theme-btn:hover{background:rgba(255,255,255,.14)}
 
 main{min-width:0;padding:28px 34px 72px;max-width:1060px}
 
-.hero{background:var(--text);color:#fff;border-radius:22px;padding:28px 30px;margin-bottom:24px;position:relative;overflow:hidden}
+.hero{background:var(--text);color:#fff;border-radius:22px;padding:28px 30px;margin-bottom:24px}
 :root[data-theme="dark"] .hero{background:#111113;border:1px solid var(--line)}
 .hero .tag{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:99px;background:rgba(255,148,0,.2);color:#FFB54D;font-size:12px;font-weight:700;margin-bottom:12px}
 .hero h1{margin:0;font-size:27px;line-height:1.2;font-weight:800;letter-spacing:-.02em}
-.hero p{margin:10px 0 0;color:#CFCFD7;font-size:14.5px;max-width:720px}
+.hero p{margin:10px 0 0;color:#CFCFD7;font-size:14.5px;max-width:740px}
 .hero .strip{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
 .hero .chip{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);padding:6px 12px;border-radius:10px;font-size:12.5px;color:#ECECF1}
 .hero .chip b{color:#FFB54D}
 
 section{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px 26px;margin-bottom:18px;box-shadow:var(--shadow);scroll-margin-top:20px}
-.sec-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.sec-head{display:flex;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
 .sec-num{width:32px;height:32px;border-radius:10px;background:var(--accent-soft);color:var(--accent-ink);display:grid;place-items:center;font-weight:800;font-size:14px;flex:none}
 section h2{margin:0;font-size:18.5px;font-weight:800;letter-spacing:-.01em}
 .lead{margin:0 0 14px;color:var(--muted);font-size:14px}
@@ -64,7 +65,7 @@ section h2{margin:0;font-size:18.5px;font-weight:800;letter-spacing:-.01em}
 .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .box{background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:15px 16px}
-.box h3{margin:0 0 6px;font-size:14.5px;font-weight:800;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.box h3{margin:0 0 6px;font-size:14.5px;font-weight:800;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .box p{margin:0;font-size:13.5px;color:var(--muted)}
 .box ul{margin:8px 0 0;padding-left:18px;font-size:13.5px}
 .box li{margin-bottom:4px}
@@ -79,6 +80,10 @@ section h2{margin:0;font-size:18.5px;font-weight:800;letter-spacing:-.01em}
 .callout.bad{border-color:var(--bad);background:var(--bad-soft)}
 .callout.ok{border-color:var(--ok);background:var(--ok-soft)}
 .callout b{font-weight:800}
+
+.prompt-box{background:var(--surface-2);border:1px dashed var(--cool);border-radius:12px;padding:14px 16px;margin-top:12px;font-size:13px;line-height:1.55;white-space:pre-wrap;color:var(--text)}
+.copy-btn{margin-top:8px;padding:6px 12px;border-radius:8px;border:0;background:var(--accent);color:#fff;font-size:12px;font-weight:700;cursor:pointer}
+.copy-btn:hover{filter:brightness(1.06)}
 
 .steps{display:flex;flex-direction:column;gap:10px;margin-top:10px}
 .step{display:flex;gap:12px;align-items:flex-start;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:13px 15px}
@@ -123,7 +128,7 @@ footer{text-align:center;color:var(--soft);font-size:12.5px;margin-top:24px}
       <div class="mark">V</div>
       <div>
         <b>VAFFEL</b>
-        <small>Памятка по работе с ИИ</small>
+        <small>Методичка по работе с ИИ · v2</small>
       </div>
     </div>
     <nav>
@@ -136,23 +141,26 @@ footer{text-align:center;color:var(--soft);font-size:12.5px;margin-top:24px}
       <a href="#s7"><span class="n">7</span>Скиллы для команды</a>
       <a href="#s8"><span class="n">8</span>Форматы .md и .html</a>
       <a href="#s9"><span class="n">9</span>Безопасность данных</a>
-      <a href="#s10"><span class="n">10</span>Чек-лист старта</a>
+      <a href="#s10"><span class="n">10</span>Мастер-чат и система <span class="new">NEW</span></a>
+      <a href="#s11"><span class="n">11</span>Что отдавать ИИ + кейсы <span class="new">NEW</span></a>
+      <a href="#s12"><span class="n">12</span>Тарифы и контроль лимитов <span class="new">NEW</span></a>
+      <a href="#s13"><span class="n">13</span>Чек-лист и ритм (вт 11:00)</a>
     </nav>
     <div class="side-foot">
-      <div>Внутренний стандарт УК VAFFEL</div>
+      <div>Внутренний стандарт УК VAFFEL · Обновлено 15.12.2026</div>
       <button class="theme-btn" id="theme-btn">Тёмная / светлая тема</button>
     </div>
   </aside>
 
   <main>
     <header class="hero">
-      <div class="tag">VAFFEL · AI-практика без воды</div>
-      <h1>Как приручить ИИ для ежедневной работы</h1>
-      <p>Короткий практический стандарт для команды: как настроить агентную среду, экономить лимиты компании, не терять контекст и получать точный результат с первого раза.</p>
+      <div class="tag">VAFFEL · AI-методичка v2 (итоги созвонов 02.12 и 15.12)</div>
+      <h1>Как приручить ИИ и выстроить систему работы</h1>
+      <p>Практический стандарт команды VAFFEL: от базовой настройки и мастер-чата до реальных кейсов (отзывы, P&amp;L, партнёры), тарифов, контроля лимитов и безопасности данных.</p>
       <div class="strip">
         <div class="chip"><b>Принцип:</b> Вы — дирижёр, ИИ — исполнитель</div>
         <div class="chip"><b>Бюджет:</b> Экономим лимиты = экономим деньги</div>
-        <div class="chip"><b>Ритм:</b> 1 раз в неделю — живой разбор экранов</div>
+        <div class="chip"><b>Ритм:</b> Каждый вторник в 11:00 — разбор экранов</div>
       </div>
     </header>
 
@@ -167,7 +175,7 @@ footer{text-align:center;color:var(--soft);font-size:12.5px;margin-top:24px}
         </div>
         <div class="box">
           <h3>Коворк (десктоп-приложение) <span class="pill ok">Рабочая среда</span></h3>
-          <p><b>Antigravity</b>, <b>Codex</b>, <b>Claude Code</b>. Видят локальные папки на компьютере, подключаются к Google Диску/Таблица/Figma, собирают отчёты, дашборды и презентации.</p>
+          <p><b>Antigravity</b>, <b>Codex</b>, <b>Claude Code</b>. Видят локальные папки на компьютере, подключаются к Google Диску/Таблицам/Figma, собирают отчёты, дашборды и презентации.</p>
         </div>
       </div>
       <div class="callout"><b>Правило №1:</b> для работы всегда устанавливайте <b>десктопное приложение</b> (агентную среду), а не сидите в браузерном чате.</div>
@@ -182,8 +190,8 @@ footer{text-align:center;color:var(--soft);font-size:12.5px;margin-top:24px}
           <p>Удобнее всего, если работаете в экосистеме Google. Отлично собирает презентации, дашборды и визуалы (встроенная генерация картинок). Внутри Antigravity доступны сильные модели и Gemini, и Claude.</p>
         </div>
         <div class="box">
-          <h3>ChatGPT / Codex <span class="pill acc">Тексты и фото</span></h3>
-          <p>Силён в копирайтинге, текстах и генерации изображений. Важный нюанс: без чётких правил ведёт себя как «троечник» — надеется, что вы не заметите халтуру. Требует настройки и проверки.</p>
+          <h3>ChatGPT / Codex <span class="pill acc">Тексты и таблицы</span></h3>
+          <p>Силён в копирайтинге, Google Таблицах, проверке цифр и генерации изображений. Важный нюанс: без чётких правил ведёт себя как «троечник» — надеется, что вы не заметите халтуру. Требует настройки и проверки.</p>
         </div>
         <div class="box">
           <h3>Claude / Claude Code <span class="pill bad">Сложно в РФ</span></h3>
@@ -200,25 +208,25 @@ footer{text-align:center;color:var(--soft);font-size:12.5px;margin-top:24px}
     <section id="s3">
       <div class="sec-head"><div class="sec-num">3</div><h2>Психология работы: правило руководителя</h2></div>
       <div class="steps">
-        <div class="step"><div class="dot">1</div><div><b>ИИ — не оракул, а база вероятностей</b><span>Никогда не верьте ответам и цифрам на 100%. Всегда перепроверяйте расчёты, формулы и факты перед отправкой коллегам или партнёрам.</span></div></div>
-        <div class="step"><div class="dot">2</div><div><b>ИИ — зеркало ваших навыков постановки задач</b><span>Если агент выдаёт сильный результат — вы хорошо объяснили контекст. Если выдаёт мусор — ему не хватает правил, примеров или границ.</span></div></div>
+        <div class="step"><div class="dot">1</div><div><b>ИИ — не оракул, а база вероятностей</b><span>Никогда не верьте ответам и цифрам на 100%. Всегда вчитывайтесь и перепроверяйте расчёты, формулы и факты перед отправкой коллегам или партнёрам.</span></div></div>
+        <div class="step"><div class="dot">2</div><div><b>ИИ не бывает «тупым» или «не в настроении»</b><span>Если агент выдаёт ерунду — вы либо плохо объяснили задачу, либо плохо его обучили. Работа с ИИ — лучший тренажёр управленческих навыков.</span></div></div>
         <div class="step"><div class="dot">3</div><div><b>Никакого мата и агрессии</b><span>Не ругайтесь на ИИ и не загружайте расшифровки с матом — аккаунт могут заблокировать. Относитесь к нему как к сотруднику-зумеру: накричите — «уволится».</span></div></div>
-        <div class="step"><div class="dot">4</div><div><b>Ваша роль — дирижёр</b><span>Вы не делаете рутину руками: вы ставите задачу агенту, принимаете работу, даёте правки и собираете итог.</span></div></div>
+        <div class="step"><div class="dot">4</div><div><b>Без «ИИ головного мозга»</b><span>ИИ — как компьютеры в 90-е: инструмент, который забирает рутину и усиливает человека, а не заменяет здравый смысл. Ваша роль — дирижёр.</span></div></div>
       </div>
     </section>
 
     <!-- 4 -->
     <section id="s4">
-      <div class="sec-head"><div class="sec-num">4</div><h2>Порядок в папках и жёсткая экономия лимитов</h2></div>
-      <p class="lead">Лимиты в ИИ — это прямые деньги компании. Четыре привычки экономят до 70% расхода без потери качества.</p>
+      <div class="sec-head"><div class="sec-num">4</div><h2>Порядок в папках и экономия лимитов</h2></div>
+      <p class="lead">Лимиты в ИИ — прямые деньги компании. Четыре привычки экономят до 70% расхода без потери качества.</p>
       <div class="grid-2">
         <div class="box">
-          <h3>Один проект = одна папка</h3>
-          <p>Создавайте на компьютере отдельные папки под направления (например: <code>Маркетинг</code>, <code>Франшиза</code>, <code>Операционка</code>). Все файлы и артефакты лежат внутри — так ИИ не путается.</p>
+          <h3>Один проект = одна папка на диске</h3>
+          <p>Создавайте на компьютере отдельные папки с точным названием проекта (<code>00_База</code>, <code>Контент</code>, <code>Акции</code>, <code>Франшиза</code>). Все артефакты и правила лежат внутри — так ИИ не путается.</p>
         </div>
         <div class="box">
           <h3>1 новая задача = 1 новый чат</h3>
-          <p>Не ведите один бесконечный чат месяц — длинная история пересылается заново на каждом сообщении и сжигает лимит в 5 раз быстрее. В длинных ветках используйте команду <code>/compact</code>.</p>
+          <p>Не ведите один бесконечный чат месяц — длинная история пересылается заново на каждом сообщении и сжигает лимит в 5 раз быстрее. В длинных ветках используйте <code>/compact</code>.</p>
         </div>
         <div class="box">
           <h3>Модель по сложности задачи</h3>
@@ -226,7 +234,7 @@ footer{text-align:center;color:var(--soft);font-size:12.5px;margin-top:24px}
         </div>
         <div class="box">
           <h3>Точечное чтение файлов</h3>
-          <p>Не просите ИИ «прочитать весь Google Диск». Храните один компактный файл-карту (<code>DRIVE_INDEX.md</code>) со ссылками и ID таблиц, чтобы агент открывал только нужный файл.</p>
+          <p>Не просите ИИ «прочитать весь Google Диск». Храните компактную карту <code>DRIVE_INDEX.md</code> со ссылками и ID таблиц, чтобы агент открывал только нужный файл.</p>
         </div>
       </div>
     </section>
@@ -234,11 +242,10 @@ footer{text-align:center;color:var(--soft);font-size:12.5px;margin-top:24px}
     <!-- 5 -->
     <section id="s5">
       <div class="sec-head"><div class="sec-num">5</div><h2>Подготовка и обучение (80% успеха)</h2></div>
-      <p class="lead">Потратьте один день на качественную настройку — дальше ИИ будет понимать вас с полуслова в каждом новом чате.</p>
       <div class="steps">
-        <div class="step"><div class="dot">1</div><div><b>Распаковка голосом (кнопка микрофона)</b><span>Не печатайте руками — включите диктовку и подробно расскажите: кто вы, ваша роль в VAFFEL, какие у нас точки, отделы, люди, что вы делаете утром/вечером и в каком стиле вам отвечать. Сохраните итог в постоянный файл правил проекта (<code>AGENTS.md</code>).</span></div></div>
-        <div class="step"><div class="dot">2</div><div><b>Теория — в выжимку, а не просто «в чат»</b><span>Если просто сказать в чате «прочитай 20 книг», в следующем новом чате ИИ это забудет. Правильно: попросите подобрать 10–20 сильных источников по вашей роли (маркетинг, финансы, менеджмент), сделать <b>короткую выжимку принципов на 1–2 страницы</b> и сохранить её в <code>AGENTS.md</code> или отдельный скилл.</span></div></div>
-        <div class="step"><div class="dot">3</div><div><b>Библиотека контекста и референсов</b><span>Дайте ИИ ссылки на сайт, соцсети, список 5–10 локальных конкурентов и примеры материалов, которые вам нравятся (посты, презентации, таблицы).</span></div></div>
+        <div class="step"><div class="dot">1</div><div><b>Распаковка голосом (кнопка микрофона)</b><span>Не печатайте руками — включите диктовку и расскажите: кто вы, ваша роль в VAFFEL, какие точки, отделы, люди, утренние/вечерние задачи и стиль общения. Сохраните итог в постоянный файл правил (<code>AGENTS.md</code>).</span></div></div>
+        <div class="step"><div class="dot">2</div><div><b>Теория — в выжимку, а не просто «в чат»</b><span>Если просто сказать в чате «прочитай 20 книг», в новом чате ИИ это забудет. Правильно: попросите собрать <b>выжимку принципов на 1–2 страницы</b> по вашей роли и сохранить в <code>AGENTS.md</code> или отдельный скилл.</span></div></div>
+        <div class="step"><div class="dot">3</div><div><b>Библиотека контекста и референсов</b><span>Дайте ИИ ссылки на сайт, соцсети, локальных конкурентов и примеры материалов, которые вам нравятся (посты, презентации, таблицы).</span></div></div>
       </div>
     </section>
 
@@ -251,15 +258,15 @@ footer{text-align:center;color:var(--soft);font-size:12.5px;margin-top:24px}
           <ul>
             <li>ИИ открывает браузер, делает скриншот, думает куда кликнуть, снова скриншот.</li>
             <li>Сжигает максимум лимитов и часто ошибается.</li>
-            <li>Подключать 15 ненужных плагинов «на всякий случай» тоже вредно — они раздувают контекст на каждом сообщении.</li>
+            <li>Подключать 15 ненужных плагинов «на всякий случай» тоже вредно — они раздувают контекст.</li>
           </ul>
         </div>
         <div class="col yes">
           <h4>С коннектором (быстро и экономно)</h4>
           <ul>
             <li>ИИ общается с сервисом напрямую «на машинном языке» (API) — почти без расхода лимитов.</li>
-            <li>Подключайте <b>только 2–4 реально нужных коннектора</b>: например, <code>Google Drive</code>, <code>Google Sheets</code>, <code>Figma</code>.</li>
-            <li><b>Для iiko и 1С (без коннектора):</b> человек за 30 секунд сам выгружает Excel/CSV в папку проекта, а ИИ за 10 секунд проверяет цифры, сводит отчёт и собирает презентацию.</li>
+            <li>Подключайте <b>только 2–4 нужных коннектора</b>: <code>Google Drive</code>, <code>Google Sheets</code>, <code>Figma</code>.</li>
+            <li><b>Для iiko и 1С:</b> человек за 30 секунд выгружает Excel/CSV в папку проекта, а ИИ за 10 секунд проверяет цифры, сводит отчёт и собирает презентацию.</li>
           </ul>
         </div>
       </div>
@@ -267,12 +274,11 @@ footer{text-align:center;color:var(--soft);font-size:12.5px;margin-top:24px}
 
     <!-- 7 -->
     <section id="s7">
-      <div class="sec-head"><div class="sec-num">7</div><h2>Скиллы (Skills): клонируем удачный процесс на всю команду</h2></div>
-      <p class="lead">Скилл — это сохранённый пошаговый рецепт работы, который можно передать коллеге одним файлом.</p>
+      <div class="sec-head"><div class="sec-num">7</div><h2>Скиллы (Skills): клонируем удачный процесс на команду</h2></div>
       <div class="steps">
-        <div class="step"><div class="dot">1</div><div><b>Отладьте задачу один раз</b><span>Пройдите с ИИ повторяющийся процесс целиком (например: сборка ежемесячного отчёта или пакета акций для 34 партнёров).</span></div></div>
+        <div class="step"><div class="dot">1</div><div><b>Отладьте задачу один раз</b><span>Пройдите с ИИ повторяющийся процесс целиком (например: проверка ОПиУ, сборка пакета для 34 партнёров, разбор отзывов).</span></div></div>
         <div class="step"><div class="dot">2</div><div><b>Оптимизируйте под лимиты</b><span>Спросите: <i>«Посмотри на этот процесс другими глазами — как сделать его быстрее и дешевле по лимитам?»</i></span></div></div>
-        <div class="step"><div class="dot">3</div><div><b>Заверните в скилл и отдайте коллеге</b><span>Скажите: <i>«Заверни этот процесс в скилл и сохрани файлом»</i>. Коллега кладёт этот файл в свою папку — и её ИИ выполняет задачу один в один, без повторного обучения.</span></div></div>
+        <div class="step"><div class="dot">3</div><div><b>Заверните в скилл и передайте коллеге</b><span>Скажите: <i>«Заверни этот процесс в скилл и сохрани файлом»</i>. Коллега кладёт файл в свою папку — и её ИИ делает задачу один в один.</span></div></div>
       </div>
       <div class="callout ok"><b>Полезный лайфхак:</b> используйте скилл <b>Humanizer</b> — он переписывает сухой «роботизированный» текст живым человеческим языком.</div>
     </section>
@@ -280,15 +286,15 @@ footer{text-align:center;color:var(--soft);font-size:12.5px;margin-top:24px}
     <!-- 8 -->
     <section id="s8">
       <div class="sec-head"><div class="sec-num">8</div><h2>Артефакты и родные форматы ИИ</h2></div>
-      <p class="lead"><b>Артефакт</b> — любой готовый результат работы агента (документ, отчёт, таблица, презентация). Word и PDF — тяжёлые форматы для ИИ; лучше работать в его родных форматах:</p>
+      <p class="lead"><b>Артефакт</b> — любой готовый результат работы агента (документ, отчёт, таблица, презентация, дашборд). Word и PDF тяжелы для ИИ — работайте в его родных форматах:</p>
       <div class="grid-2">
         <div class="box">
           <h3>Markdown (<code>.md</code>) <span class="pill acc">Для правил и скиллов</span></h3>
-          <p>Лёгкий текстовый формат для инструкций, правил проекта, скиллов и передачи контекста между разными агентами.</p>
+          <p>Лёгкий текстовый формат для инструкций, правил проекта, скиллов и передачи контекста между агентами.</p>
         </div>
         <div class="box">
           <h3>HTML (<code>.html</code>) <span class="pill ok">Для презентаций и дашбордов</span></h3>
-          <p>Идеален для интерактивных дашбордов, дайджестов, презентаций и личных задачников. Открывается двойным кликом в браузере и легко выкладывается на сервер как сайт.</p>
+          <p>Идеален для интерактивных дашбордов, дайджестов, презентаций и личных задачников. Открывается двойным кликом и легко выкладывается на GitHub Pages как живой сайт.</p>
         </div>
       </div>
     </section>
@@ -298,38 +304,100 @@ footer{text-align:center;color:var(--soft);font-size:12.5px;margin-top:24px}
       <div class="sec-head"><div class="sec-num">9</div><h2>Безопасность данных (обязательно в VAFFEL)</h2></div>
       <div class="callout bad">
         <b>3 красные линии:</b><br>
-        1. <b>Раздельные аккаунты:</b> у каждого отдела свой рабочий Google-аккаунт с доступом <b>только к своим папкам</b> (никакого доступа к мастер-аккаунту, ОПиУ, долгам и зарплатам).<br>
+        1. <b>Раздельные аккаунты:</b> у каждого отдела свой рабочий аккаунт с доступом <b>только к своим папкам</b> (никакого доступа к мастер-аккаунту, ОПиУ, долгам и зарплатам).<br>
         2. <b>Никаких секретов в чате:</b> не вставляйте пароли, токены, API-ключи и персональные данные гостей в промпты и журналы.<br>
-        3. <b>Бэкап перед правками:</b> перед тем как просить ИИ массово менять формулы в рабочей таблице, всегда делайте копию исходника.
+        3. <b>Бэкап перед правками:</b> перед массовой правкой формул в рабочей таблице всегда делайте копию исходника.
       </div>
     </section>
 
-    <!-- 10 -->
+    <!-- 10 NEW -->
     <section id="s10">
-      <div class="sec-head"><div class="sec-num">10</div><h2>Чек-лист быстрого старта (отмечайте галочками)</h2></div>
-      <p class="lead">Прогресс сохраняется прямо в вашем браузере.</p>
-      <div class="checklist" id="checklist">
-        <label class="chk" data-id="c1"><input type="checkbox"><div><b>1. Установить десктопное приложение (Antigravity или Codex)</b><small>Войти под отдельным рабочим аккаунтом своего отдела.</small></div></label>
-        <label class="chk" data-id="c2"><input type="checkbox"><div><b>2. Создать папку проекта на компьютере</b><small>Разделить направления по папкам, чтобы не смешивать контекст.</small></div></label>
-        <label class="chk" data-id="c3"><input type="checkbox"><div><b>3. Подключить 2–4 нужных коннектора</b><small>Google Drive, Google Sheets, Figma (только то, чем реально пользуетесь).</small></div></label>
-        <label class="chk" data-id="c4"><input type="checkbox"><div><b>4. Провести голосовую распаковку и зафиксировать AGENTS.md</b><small>Надиктовать роль, задачи, правила экономии лимитов и карту нужных файлов.</small></div></label>
-        <label class="chk" data-id="c5"><input type="checkbox"><div><b>5. Выходить на еженедельный ИИ-разбор команды</b><small>Раз в неделю смотрим экран одного участника, разбираем живую задачу и забираем готовые скиллы себе.</small></div></label>
+      <div class="sec-head"><div class="sec-num">10</div><h2>Мастер-чат и система живых проектов <span class="pill acc">Новое · 15.12</span></h2></div>
+      <p class="lead">Чтобы ИИ не был разрозненной кучей чатов, а работал как управляемая система, заведите порядок названий и один главный штаб.</p>
+      <div class="grid-2">
+        <div class="box">
+          <h3>Порядок в названиях чатов</h3>
+          <p>Переименовывайте каждый чат по его роли: не «Реалистичная обработка», а <code>Меню</code>, <code>Отзывы Карты</code>, <code>Ассистент</code>, <code>Пакет партнёрам</code>. Вы должны за секунду понимать, где какая задача.</p>
+        </div>
+        <div class="box">
+          <h3>Один Мастер-чат (в папке «База»)</h3>
+          <p>Главный контролёр вашего направления: смотрит на все проекты целиком глазами разных ролей (маркетолог, COO, CFO), принимает <b>транскрипты созвонов</b> и сам раскладывает задачи по проектам и срокам.</p>
+        </div>
+      </div>
+      <div class="prompt-box" id="p-master">Проанализируй все мои проекты (папки направления) с позиций профильного специалиста, операционного директора и финансиста.
+1. Выпиши, чего не хватает и какие 3 конкретных действия усилят каждый проект прямо сейчас.
+2. После каждого созвона я буду скидывать сюда транскрипт/запись — твоя задача раскладывать задачи по нужным проектам с владельцами и сроками и контролировать их статус.</div>
+      <button class="copy-btn" data-copy="p-master">Скопировать промпт для Мастер-чата</button>
+    </section>
+
+    <!-- 11 NEW -->
+    <section id="s11">
+      <div class="sec-head"><div class="sec-num">11</div><h2>Что отдавать ИИ: кейсы VAFFEL и фоновый ресёрч <span class="pill acc">Новое · 15.12</span></h2></div>
+      <p class="lead">ИИ — не «генератор картинок и текстиков», а машина переработки больших объёмов данных. Главный принцип: <b>всё, что делается руками по алгоритму, и вся первичка аналитики — отдаётся ИИ</b>.</p>
+      <div class="grid-3">
+        <div class="box">
+          <h3>1. Ручная механика</h3>
+          <p>Собрать данные из нескольких файлов, перенести, сверить, заполнить таблицу, накидать черновики писем и ответов.</p>
+        </div>
+        <div class="box">
+          <h3>2. Аналитика и Google Таблицы</h3>
+          <p>Проверка P&amp;L и поиск ошибок/расхождений, разбор ABC-анализа, аудит дайджеста, поиск точек роста выручки (например, антикризисный план по Краснодару без бюджета).</p>
+        </div>
+        <div class="box">
+          <h3>3. Переговоры с партнёрами</h3>
+          <p>Для франшизы: отдать ИИ выручку, жалобы, соцсети и историю конкретного партнёра → получить готовую папку к переговорам (что предложить, чем помочь или закрывать точку).</p>
+        </div>
+      </div>
+      <div class="callout ok">
+        <b>Живой кейс VAFFEL (уже сработало у Арины):</b> загрузила выгрузку отзывов с карт → ИИ сам разобрал повторяющиеся проблемы и собрал готовую таблицу ответов на самые частые отзывы. Осталось только вычитать глазами.
+      </div>
+      <div class="callout">
+        <b>Как запускать большой / ночной ресёрч (с умом по лимитам):</b> заранее выдайте нужные доступы и чёткий список источников (например, 5–7 конкурентов или конкретные карточки партнёров), зафиксируйте формат итоговой таблицы и запустите анализ в фоне. Утром остаётся только вычитать и принять решения. <i>Важно: не запускать бесконечные циклы «парси весь интернет» — только точечный список, чтобы не сжечь лимит.</i>
       </div>
     </section>
 
-    <footer>VAFFEL · Внутренняя памятка по работе с ИИ · 2026</footer>
+    <!-- 12 NEW -->
+    <section id="s12">
+      <div class="sec-head"><div class="sec-num">12</div><h2>Тарифы и умный контроль лимитов через ИИ <span class="pill acc">Новое · 15.12</span></h2></div>
+      <div class="grid-2">
+        <div class="box">
+          <h3>Стартовый тариф (~2 500 ₽/мес) <span class="pill ok">Для старта</span></h3>
+          <p>Хватает, чтобы освоиться, настроить папки и закрывать личные/регулярные задачи. Если лимиты кончатся раньше — можно в любой день перейти на старший тариф с перерасчётом неиспользованного остатка.</p>
+        </div>
+        <div class="box">
+          <h3>Максимум (~10 000 ₽/мес / $100) <span class="pill acc">Для отдела 24/7</span></h3>
+          <p>Под интенсивную ежедневную работу (как у Алины и отдела маркетинга). Лимиты сбрасываются раз в неделю — при аккуратном выборе моделей хватает на весь цикл.</p>
+        </div>
+      </div>
+      <div class="prompt-box" id="p-limit">Контролируй мои лимиты: сейчас выбрана старшая модель. Если для текущей задачи достаточно более лёгкой модели — предупреди меня перед запуском и предложи переключиться. И наоборот: если задача сложная и нужна старшая модель — напиши об этом прямо.</div>
+      <button class="copy-btn" data-copy="p-limit">Скопировать правило контроля лимитов</button>
+    </section>
+
+    <!-- 13 -->
+    <section id="s13">
+      <div class="sec-head"><div class="sec-num">13</div><h2>Чек-лист старта и командный ритм (вторник, 11:00)</h2></div>
+      <p class="lead">Прогресс сохраняется в вашем браузере. <b>Домашнее задание к ближайшему вторнику (11:00):</b> перенести 1–2 реальные рабочие задачи на ИИ и показать результат на общем экране.</p>
+      <div class="checklist" id="checklist">
+        <label class="chk" data-id="c1"><input type="checkbox"><div><b>1. Установить десктопное приложение (Antigravity или Codex)</b><small>Начать со стартового тарифа (~2 500 ₽) под отдельным рабочим аккаунтом своего отдела.</small></div></label>
+        <label class="chk" data-id="c2"><input type="checkbox"><div><b>2. Создать папки проектов и переименовать чаты по смыслу</b><small>Завести папку «База» с Мастер-чатом + папки по вашим направлениям.</small></div></label>
+        <label class="chk" data-id="c3"><input type="checkbox"><div><b>3. Подключить 2–4 нужных коннектора</b><small>Google Drive, Google Sheets, Figma (только то, чем реально пользуетесь).</small></div></label>
+        <label class="chk" data-id="c4"><input type="checkbox"><div><b>4. Провести голосовую распаковку и зафиксировать AGENTS.md + контроль лимитов</b><small>Надиктовать роль, задачи, правила экономии лимитов и карту нужных файлов.</small></div></label>
+        <label class="chk" data-id="c5"><input type="checkbox"><div><b>5. Отдать 1–2 реальные задачи на ИИ до вторника</b><small>Например: проверка P&amp;L/таблиц, разбор отзывов, подготовка к переговорам с партнёром или регулярный ресёрч.</small></div></label>
+        <label class="chk" data-id="c6"><input type="checkbox"><div><b>6. Выйти на командный ИИ-разбор во вторник в 11:00</b><small>Делимся экраном, разбираем живые кейсы и забираем удачные скиллы друг у друга.</small></div></label>
+      </div>
+    </section>
+
+    <footer>VAFFEL · Внутренняя методичка по работе с ИИ (v2) · 15.12.2026</footer>
   </main>
 </div>
 
 <script>
-// Переключатель темы
 document.getElementById('theme-btn').onclick = () => {
   const r = document.documentElement;
   r.dataset.theme = r.dataset.theme === 'dark' ? 'light' : 'dark';
 };
 
-// Сохранение чек-листа в localStorage
-const KEY = 'vaffel_ai_guide_chk_v1';
+const KEY = 'vaffel_ai_guide_chk_v2';
 const saved = JSON.parse(localStorage.getItem(KEY) || '{}');
 document.querySelectorAll('#checklist .chk').forEach(el => {
   const id = el.dataset.id;
@@ -339,6 +407,16 @@ document.querySelectorAll('#checklist .chk').forEach(el => {
     saved[id] = cb.checked;
     el.classList.toggle('done', cb.checked);
     localStorage.setItem(KEY, JSON.stringify(saved));
+  };
+});
+
+document.querySelectorAll('.copy-btn').forEach(btn => {
+  btn.onclick = () => {
+    const txt = document.getElementById(btn.dataset.copy).textContent;
+    navigator.clipboard?.writeText(txt);
+    const old = btn.textContent;
+    btn.textContent = 'Скопировано!';
+    setTimeout(() => btn.textContent = old, 1400);
   };
 });
 </script>
